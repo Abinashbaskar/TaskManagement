@@ -1,0 +1,9 @@
+.top-navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 56px;
+    background-color: #121316;
+    border-bottom: 1px solid #222327;
+}

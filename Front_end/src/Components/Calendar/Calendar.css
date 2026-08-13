@@ -1,0 +1,240 @@
+.calendar-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .calendar-layout {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.calendar-main-card {
+  background-color: #16171a;
+  border: 1px solid #25262c;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* React Calendar Custom Overrides */
+.custom-react-calendar {
+  width: 100% !important;
+  background-color: #16171a !important;
+  border: none !important;
+  font-family: inherit !important;
+  color: #ffffff !important;
+}
+
+/* Navigation Header */
+.custom-react-calendar .react-calendar__navigation {
+  display: flex;
+  height: 44px;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.custom-react-calendar .react-calendar__navigation button {
+  color: #ffffff;
+  min-width: 44px;
+  background: #1c1d22;
+  border: 1px solid #27282e;
+  border-radius: 8px;
+  margin: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.custom-react-calendar .react-calendar__navigation button:hover {
+  background: #25262c;
+  color: #20dbab;
+}
+
+.custom-react-calendar .react-calendar__navigation button:disabled {
+  background: #121316;
+  opacity: 0.5;
+}
+
+.custom-react-calendar .react-calendar__navigation__label {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+/* Weekday Labels */
+.custom-react-calendar .react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 11px;
+  color: #9ea3b0;
+  margin-bottom: 8px;
+}
+
+.custom-react-calendar .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+/* Calendar Days Tiles */
+.custom-react-calendar .react-calendar__month-view__days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 4px;
+}
+
+.custom-react-calendar .react-calendar__tile {
+  background-color: #121316 !important;
+  border: 1px solid #222328 !important;
+  border-radius: 10px !important;
+  min-height: 90px !important;
+  padding: 8px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #d1d5db !important;
+  transition: all 0.2s ease !important;
+}
+
+.custom-react-calendar .react-calendar__tile:hover {
+  background-color: #1a1b20 !important;
+  border-color: #353742 !important;
+}
+
+/* Neighboring month dates */
+.custom-react-calendar .react-calendar__month-view__days__day--neighboringMonth {
+  opacity: 0.3 !important;
+}
+
+/* Selected Date Active State */
+.custom-react-calendar .react-calendar__tile--active,
+.custom-react-calendar .react-calendar__tile--now {
+  background-color: #1a1b20 !important;
+  border-color: #20dbab !important;
+}
+
+.custom-react-calendar .react-calendar__tile--active abbr,
+.custom-react-calendar .react-calendar__tile--now abbr {
+  background-color: #20dbab;
+  color: #0f172a;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Event Chips inside Tiles */
+.event-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.event-chip:hover {
+  transform: scale(1.02);
+}
+
+.event-chip.blue {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+.event-chip.red {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.event-chip.teal {
+  background-color: #064e3b;
+  color: #6ee7b7;
+}
+
+.event-chip.lavender {
+  background-color: #e0e7ff;
+  color: #1e1b4b;
+}
+
+.event-chip.dark-gray {
+  background-color: #374151;
+  color: #e5e7eb;
+}
+
+/* Right Panel Styling */
+.side-panel-card {
+  background-color: #16171a;
+  border: 1px solid #25262c;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Donut Chart CSS */
+.donut-chart-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+
+.donut-chart-svg {
+  transform: rotate(-90deg);
+}
+
+.donut-circle-bg {
+  fill: none;
+  stroke: #25262c;
+  stroke-width: 12;
+}
+
+.donut-circle-val {
+  fill: none;
+  stroke: #20dbab;
+  stroke-width: 12;
+  stroke-dasharray: 377;
+  stroke-dashoffset: 105;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.donut-center-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+}

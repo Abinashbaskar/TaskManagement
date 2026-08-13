@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-main: #141416;
+  --bg-sidebar: #121316;
+  --bg-card: #16171a;
+  --bg-card-hover: #26272b;
+  --bg-input: #1c1d22;
+  
+  --color-accent: #20dbab;
+  --color-accent-hover: #1bc498;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #9ea3b0;
+  --text-muted: #71717a;
+  
+  --border-color: #2a2a2e;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-main: #f3f4f8;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-input: #f1f5f9;
+  
+  --color-accent: #0eb88e;
+  --color-accent-hover: #099472;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --border-color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Light Theme CSS Overrides */
+[data-theme="light"] {
+  /* Sidebar */
+  .sidebar-container {
+    background-color: #ffffff;
+    border-right-color: #e2e8f0;
+  }
+  .sidebar-container .text-white {
+    color: #0f172a !important;
+  }
+  .sidebar-container .nav-link {
+    color: #475569;
+  }
+  .sidebar-container .nav-link:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+  .sidebar-container .nav-link.active {
+    background-color: #0eb88e;
+    color: #ffffff;
+  }
+  .sidebar-container .nav-link.active svg {
+    color: #ffffff;
+  }
+  .theme-toggle-box {
+    background-color: #f1f5f9;
+    border-color: #e2e8f0;
+  }
+  .theme-toggle-btn {
+    color: #64748b;
+  }
+  .theme-toggle-btn.active {
+    background-color: #0eb88e;
+    color: #ffffff;
+  }
+
+  /* Top Navbar */
+  .top-navbar-container {
+    background-color: #ffffff;
+    border-bottom-color: #e2e8f0;
+  }
+  .top-navbar-container .text-white {
+    color: #0f172a !important;
+  }
+  .top-navbar-container input {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .top-navbar-container input::placeholder {
+    color: #64748b !important;
+  }
+
+  /* Cards & Containers */
+  .bg-\[\#1c1d22\], 
+  .bg-\[\#16171a\], 
+  .bg-\[\#18191d\],
+  .bg-\[\#121316\],
+  .bg-\[\#1a1b1e\] {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+  
+  .border-\[\#27282e\],
+  .border-\[\#25262c\],
+  .border-\[\#2b2c34\],
+  .border-\[\#24252b\],
+  .border-\[\#2a2a2e\] {
+    border-color: #e2e8f0 !important;
+  }
+
+  .text-white {
+    color: #0f172a !important;
+  }
+  .text-gray-300, .text-gray-400 {
+    color: #475569 !important;
+  }
+  .text-gray-500 {
+    color: #64748b !important;
+  }
+
+  /* Kanban Board (AllBoards) */
+  .kanban-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  .kanban-card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+  .kanban-board-grid::-webkit-scrollbar-track {
+    background: #e2e8f0;
+  }
+  .kanban-board-grid::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+
+  /* Calendar Component */
+  .calendar-main-card,
+  .side-panel-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  .custom-react-calendar {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .custom-react-calendar .react-calendar__navigation button {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  .custom-react-calendar .react-calendar__navigation__label {
+    color: #0f172a !important;
+  }
+  .custom-react-calendar .react-calendar__tile {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  .custom-react-calendar .react-calendar__tile:hover {
+    background-color: #f1f5f9 !important;
+  }
+  .donut-circle-bg {
+    stroke: #e2e8f0 !important;
+  }
+
+  /* Team Directory */
+  .team-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  .team-card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Auth Pages */
+  .auth-container, .auth-form-side {
+    background-color: #f8fafc !important;
+  }
+  .auth-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  }
+  .auth-input {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .auth-btn-google {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .auth-image-side {
+    background-color: #f1f5f9 !important;
+    border-left-color: #e2e8f0 !important;
+  }
+}
